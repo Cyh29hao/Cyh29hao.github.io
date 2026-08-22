@@ -11,163 +11,113 @@ const translations = {
     languageLabel: "语言",
     themeToggleDark: "切换深色模式",
     themeToggleLight: "切换浅色模式",
-    identityLabel: "基本信息",
-    heroLocation: "上海，中国",
-    heroStatus: "公开作品持续整理中",
-    heroStatement: "把模型、嵌入式硬件和软件工具，做成可运行、可复查的工程项目。",
-    heroContext: "上海交通大学集成电路学院 2024 级本科生。公开工作集中在硬件 AI、嵌入式系统、建模仿真和软件交付。",
-    viewSelected: "查看精选项目",
-    projectPreviewLabel: "项目预览",
-    smartClockAlt: "智能联网时钟上位机界面",
-    d2nnAlt: "D2NN Ver11r 公开复现仓库预览",
-    labAlt: "上海交通大学光电智能计算实验室网站",
-    signalClock: "嵌入式系统 / 智能联网时钟",
-    signalD2nn: "硬件 AI / D2NN 复现",
-    signalLab: "Web 交付 / 实验室网站",
-    workTitle: "精选项目",
-    workIntro: "优先展示有完整代码、运行说明、截图或线上版本的项目。",
-    capabilitiesTitle: "能力与证据",
-    capabilitiesIntro: "不是技能词云，而是技术、使用场景与公开材料之间的对应关系。",
-    evidenceTableLabel: "技术能力与项目证据",
-    matrixArea: "方向",
-    matrixTools: "技术与方法",
-    matrixEvidence: "项目证据",
-    capEmbedded: "嵌入式与软硬件系统",
-    capEmbeddedEvidence: "智能联网时钟、ARM 温度采集与传输、电子秤、饮水机状态机",
-    capHardwareAi: "硬件 AI 与机器学习复现",
-    capHardwareAiEvidence: "D2NN Ver11r、阶段归档、个人研究练习与 CPU smoke test",
-    capSoftware: "软件工具与 Web 交付",
-    capSoftwareEvidence: "航运工具、Excel 同步、实验室网站、在线扫雷",
-    capModeling: "建模、仿真与数据处理",
-    capModelingEvidence: "工程建模案例、信号处理课程项目、卡牌平衡统计",
-    capAiWorkflow: "AI-assisted Development",
-    capAiWorkflowEvidence: "Shuixian Skill、公开整理流程、CTF 辅助边界记录",
-    repositoriesTitle: "公开仓库索引",
-    repositoriesIntro: "按方向筛选、搜索项目，并在原位查看技术要点。",
+    workTitle: "最近做的",
+    workIntro: "四个比较适合从这里打开的项目。",
     filterLabel: "按方向筛选",
     filterAll: "全部",
-    filterHardwareAi: "硬件 AI",
+    filterHardwareAi: "D2NN / 光电",
     filterEmbedded: "嵌入式",
     filterSoftware: "软件 / Web",
     filterModeling: "建模 / 数据",
     filterOther: "其他",
     searchLabel: "搜索仓库",
-    searchPlaceholder: "搜索技术、项目或仓库",
+    searchPlaceholder: "搜索项目或技术",
     resetFilters: "重置筛选",
     repositoryListLabel: "公开项目索引",
-    aboutTitle: "补充背景",
-    aboutLead: "我目前在上海交通大学集成电路学院学习，偏向通过课程、实验和公开项目建立工程能力。",
-    timelineUniversity: "上海交通大学 · 集成电路学院",
-    timelineUniversityText: "电路、电子技术、电磁场、信号与系统等课程和实验背景。",
-    timelineCtfText: "线上赛与线下赛均获二等奖；公开复盘标注 AI 辅助边界。",
-    ongoing: "持续",
-    timelineOpenSource: "公开整理与技术表达",
-    timelineOpenSourceText: "整理可复查代码、运行边界、实验记录和技术写作。",
-    contactTitle: "从项目开始交流。",
-    sourceLink: "查看本站源码 ↗",
-    selectedWork: "精选项目",
-    repository: "仓库",
-    live: "在线",
-    openRepository: "打开仓库",
-    openLive: "打开在线版本",
-    expand: "技术详情",
-    collapse: "收起详情",
-    technicalNotes: "技术要点",
-    publicEvidence: "公开材料",
-    selectedPrefix: "精选 / ",
+    aboutTitle: "关于我",
+    contactTitle: "联系",
+    sourceLink: "本站源码 ↗",
+    repository: "代码",
+    live: "在线打开",
+    technicalNotes: "项目里做了什么",
     count: (shown, total) => `显示 ${shown} / ${total} 个项目`,
     emptyState: "没有匹配的项目。调整搜索词或重置筛选。",
     projectPreview: "项目预览",
-    pageTitle: "陈云海 / Cyh29hao - 技术作品主页",
-    pageDescription: "陈云海 / Cyh29hao 的技术作品主页，公开项目覆盖硬件 AI、嵌入式系统、MATLAB 建模仿真、Python 工具和 Web 交付。",
+    pageTitle: "陈云海 / Cyh29hao",
+    pageDescription: "陈云海的个人主页：嵌入式、D2NN 复现、软件工具，以及全部公开 GitHub 项目。",
+    navArchive: "全部",
+    introNote: "上海 · 本科在读",
+    introTitle: "你好，我是陈云海。",
+    introLead: "我在上海交通大学集成电路学院读本科。最近主要在做嵌入式、D2NN 复现，也写一些自己或身边的人会实际用到的小工具。",
+    introBody: "这个网站把我做过的项目集中放在一起。下面先列最近的几项，再往后是全部公开仓库。",
+    quickLinksLabel: "常用链接",
+    labWebsite: "实验室网站",
+    minesweeperOnline: "在线扫雷",
+    archiveTitle: "全部项目",
+    archiveIntro: "目前公开的 19 个仓库。可以按方向筛选，也可以直接搜索。",
+    toolsTitle: "用过的东西",
+    toolsIntro: "这些不是熟练度排名，只是我在项目里确实用到过的工具。",
+    toolsEmbedded: "嵌入式",
+    toolsSoftware: "软件与网页",
+    toolsModeling: "建模与实验",
+    aboutBodyOne: "我目前是上海交通大学集成电路学院 2024 级本科生。课程和项目里接触得最多的是电路、嵌入式和信号处理；课外则在整理 D2NN 复现，也给实际使用场景写过桌面工具和网页。",
+    aboutBodyTwo: "2026 年参加 SJTUCTF，线上赛和线下赛均获二等奖。公开仓库只放适合公开的版本；课程数据、模型权重或业务材料不方便上传时，我会在对应 README 里说明。",
+    contactText: "邮件最方便，也可以直接从 GitHub 找到我。",
+    notes: "展开",
+    hideNotes: "收起",
   },
   en: {
     skipLink: "Skip to main content",
     navLabel: "Page navigation",
     backToTop: "Back to top",
     primaryNavLabel: "Primary sections",
-    navWork: "Work",
+    navWork: "Projects",
     navCapabilities: "Capabilities",
     navRepositories: "Repositories",
     navAbout: "About",
     languageLabel: "Language",
     themeToggleDark: "Switch to dark theme",
     themeToggleLight: "Switch to light theme",
-    identityLabel: "Identity",
-    heroLocation: "Shanghai, China",
-    heroStatus: "Public work is being curated",
-    heroStatement: "I turn models, embedded hardware, and software tools into runnable, reviewable engineering projects.",
-    heroContext: "Undergraduate at the School of Integrated Circuits, Shanghai Jiao Tong University, class of 2024. Public work spans hardware AI, embedded systems, modeling and simulation, and software delivery.",
-    viewSelected: "View selected work",
-    projectPreviewLabel: "Project previews",
-    smartClockAlt: "Smart Networked Clock desktop interface",
-    d2nnAlt: "D2NN Ver11r reproducible archive preview",
-    labAlt: "SJTU Intelligent Optoelectronic Computing Lab website",
-    signalClock: "Embedded / Smart Networked Clock",
-    signalD2nn: "Hardware AI / D2NN Reproduction",
-    signalLab: "Web Delivery / Lab Website",
-    workTitle: "Selected work",
-    workIntro: "Projects with complete code, run instructions, screenshots, or a live deployment come first.",
-    capabilitiesTitle: "Capabilities and evidence",
-    capabilitiesIntro: "A map from technologies and use cases to public project evidence, not a keyword cloud.",
-    evidenceTableLabel: "Technical capabilities and project evidence",
-    matrixArea: "Area",
-    matrixTools: "Technology and methods",
-    matrixEvidence: "Project evidence",
-    capEmbedded: "Embedded and hardware-software systems",
-    capEmbeddedEvidence: "Smart clock, ARM temperature link, electronic scale, and water-dispenser state machine",
-    capHardwareAi: "Hardware AI and ML reproduction",
-    capHardwareAiEvidence: "D2NN Ver11r, staged archives, research practice, and CPU smoke testing",
-    capSoftware: "Software tools and web delivery",
-    capSoftwareEvidence: "Maritime tools, Excel sync, lab website, and online Minesweeper",
-    capModeling: "Modeling, simulation, and data",
-    capModelingEvidence: "Engineering modeling cases, signal processing, and card-balance statistics",
-    capAiWorkflow: "AI-assisted development",
-    capAiWorkflowEvidence: "Shuixian Skill, public curation workflows, and explicit CTF assistance boundaries",
-    repositoriesTitle: "Public repository index",
-    repositoriesIntro: "Filter by direction, search projects, and inspect technical notes in place.",
+    workTitle: "Recent work",
+    workIntro: "Four projects that are good places to start.",
     filterLabel: "Filter by direction",
     filterAll: "All",
-    filterHardwareAi: "Hardware AI",
+    filterHardwareAi: "D2NN / Photonics",
     filterEmbedded: "Embedded",
     filterSoftware: "Software / Web",
     filterModeling: "Modeling / Data",
     filterOther: "Other",
     searchLabel: "Search repositories",
-    searchPlaceholder: "Search technology, project, or repository",
+    searchPlaceholder: "Search projects or tools",
     resetFilters: "Reset filters",
     repositoryListLabel: "Public project index",
-    aboutTitle: "Background",
-    aboutLead: "I study at the School of Integrated Circuits, Shanghai Jiao Tong University, and build engineering capability through coursework, experiments, and public projects.",
-    timelineUniversity: "Shanghai Jiao Tong University · Integrated Circuits",
-    timelineUniversityText: "Course and laboratory work in circuits, electronics, electromagnetic fields, signals, and systems.",
-    timelineCtfText: "Second prize in both the online and offline competitions; the public review states the AI-assistance boundary.",
-    ongoing: "Ongoing",
-    timelineOpenSource: "Public curation and technical communication",
-    timelineOpenSourceText: "Organizing reviewable code, run boundaries, experiment records, and technical writing.",
-    contactTitle: "Start with the work.",
-    sourceLink: "View site source ↗",
-    selectedWork: "Selected work",
-    repository: "Repository",
-    live: "Live",
-    openRepository: "Open repository",
-    openLive: "Open live version",
-    expand: "Technical details",
-    collapse: "Hide details",
-    technicalNotes: "Technical notes",
-    publicEvidence: "Public evidence",
-    selectedPrefix: "Selected / ",
+    aboutTitle: "About",
+    contactTitle: "Contact",
+    sourceLink: "Site source ↗",
+    repository: "Code",
+    live: "Open live",
+    technicalNotes: "What I worked on",
     count: (shown, total) => `Showing ${shown} of ${total} projects`,
     emptyState: "No projects match. Change the query or reset the filters.",
     projectPreview: "project preview",
-    pageTitle: "Chen Yunhai / Cyh29hao - Technical Portfolio",
-    pageDescription: "Chen Yunhai / Cyh29hao's technical portfolio across hardware AI, embedded systems, MATLAB modeling and simulation, Python tools, and web delivery.",
+    pageTitle: "Chen Yunhai / Cyh29hao",
+    pageDescription: "Chen Yunhai’s personal site: embedded systems, D2NN reproduction, software tools, and all public GitHub projects.",
+    navArchive: "All work",
+    introNote: "Shanghai · Undergraduate",
+    introTitle: "Hi, I’m Chen Yunhai.",
+    introLead: "I study integrated circuits at Shanghai Jiao Tong University. Lately I’ve been working on embedded systems, reproducing D2NN experiments, and writing small tools that I or people around me actually use.",
+    introBody: "This site keeps those projects in one place. A few recent ones come first, followed by the full list of public repositories.",
+    quickLinksLabel: "Quick links",
+    labWebsite: "Lab website",
+    minesweeperOnline: "Minesweeper",
+    archiveTitle: "All projects",
+    archiveIntro: "Nineteen public repositories so far. Filter by area or search directly.",
+    toolsTitle: "Things I’ve used",
+    toolsIntro: "This is not a proficiency ranking, just a list of tools I have actually used in the projects above.",
+    toolsEmbedded: "Embedded",
+    toolsSoftware: "Software and web",
+    toolsModeling: "Modeling and experiments",
+    aboutBodyOne: "I am a 2024-entry undergraduate at SJTU’s School of Integrated Circuits. Most of my coursework and projects are around circuits, embedded systems, and signal processing. Outside class, I have been organizing D2NN reproductions and building desktop tools and websites for real use cases.",
+    aboutBodyTwo: "I received second prize in both the online and offline rounds of SJTUCTF 2026. The repositories here are public editions; when course data, model weights, or business material cannot be uploaded, I say so in the relevant README.",
+    contactText: "Email works best. You can also find me directly on GitHub.",
+    notes: "Notes",
+    hideNotes: "Close",
   },
 };
 
 const categoryNames = {
   all: { zh: "全部", en: "All" },
-  "ai-hardware": { zh: "硬件 AI", en: "Hardware AI" },
+  "ai-hardware": { zh: "D2NN / 光电", en: "D2NN / Photonics" },
   embedded: { zh: "嵌入式", en: "Embedded" },
   software: { zh: "软件 / Web", en: "Software / Web" },
   modeling: { zh: "建模 / 数据", en: "Modeling / Data" },
@@ -184,8 +134,8 @@ const projects = [
     image: "./assets/previews/smart-clock.png",
     tags: ["C", "TM4C1294", "S800", "UART", "PyQt5", "NTP"],
     overview: {
-      zh: "TM4C1294/S800 智能联网时钟。板端 C 固件处理输入、显示、时间状态和串口事件；PyQt5 上位机承担配置、网络对时、天气与日程信息。",
-      en: "A TM4C1294/S800 smart clock. C firmware handles input, display, time state, and serial events, while a PyQt5 host provides configuration, network time, weather, and schedule views.",
+      zh: "一套 TM4C1294/S800 智能联网时钟。板端 C 固件负责按键、显示和串口通信，PyQt5 上位机负责配置、网络对时、天气和日程。",
+      en: "A TM4C1294/S800 smart clock. The C firmware handles buttons, display, and serial communication; a PyQt5 desktop app handles setup, network time, weather, and schedules.",
     },
     technical: {
       zh: ["板端固件围绕时间状态、按键事件、显示刷新和串口收发组织。", "PC 端通过串口协议与板端协同，并保留 Keil 构建与真机烧录说明。", "README 记录协议回归和 v2.2 验证结果。"],
@@ -205,8 +155,8 @@ const projects = [
     image: "./assets/previews/d2nn-ver11r.png",
     tags: ["PyTorch", "Jupyter", "D2NN", "ViT", "Knowledge Distillation"],
     overview: {
-      zh: "从多版 diffraction backbone 实验材料中整理出的 Ver11r 公开复现版本，聚焦 D2NN、ViT teacher/student distillation、运行环境和开源边界。",
-      en: "A public Ver11r reproduction curated from several diffraction-backbone experiments, focused on D2NN, ViT teacher-student distillation, runtime setup, and open-source boundaries.",
+      zh: "把前几版 diffraction backbone 实验重新整理成一个能公开运行的 Ver11r 版本，内容包括 D2NN、ViT 师生蒸馏、环境配置和 CPU 检查。",
+      en: "A cleaned-up public version of several diffraction-backbone experiments, covering D2NN, ViT teacher-student distillation, environment setup, and CPU checks.",
     },
     technical: {
       zh: ["保留 notebooks、Python smoke test、CPU diagnostic、requirements 和运行指南。", "数据集、ViT 权重和 checkpoint 通过 OPEN_SOURCE_BOUNDARY 明确排除。", "VERSION 与 REPORT 说明版本来源、验证范围和本地资源要求。"],
@@ -227,8 +177,8 @@ const projects = [
     image: "./assets/previews/lab-site.png",
     tags: ["Website", "Deployment", "Responsive UI", "Content Structure"],
     overview: {
-      zh: "上海交通大学光电智能计算实验室的公开网站，呈现实验室方向、论文、新闻和成员信息，并承担真实对外展示用途。",
-      en: "The public website for SJTU's Intelligent Optoelectronic Computing Lab, presenting research directions, publications, news, and members for real external communication.",
+      zh: "上海交通大学光电智能计算实验室的公开网站，用来发布研究方向、论文、新闻和成员信息，现已正式上线。",
+      en: "The public website for SJTU’s Intelligent Optoelectronic Computing Lab, with research directions, publications, news, and member information. It is live now.",
     },
     technical: {
       zh: ["首页围绕光电 AI 芯片、光子 AI 加速和光子芯片设计组织信息。", "页面包含导航、语言入口、论文、成员和新闻模块。", "重点在稳定访问、响应式信息结构和后续维护。"],
@@ -249,8 +199,8 @@ const projects = [
     image: "./assets/previews/minesweeper.png",
     tags: ["HTML", "JavaScript", "Game Logic", "GitHub Pages", "Supabase"],
     overview: {
-      zh: "静态在线扫雷逻辑题。玩家根据给定数字线索标记雷和安全格，核心玩法无需后端即可运行。",
-      en: "A static online Minesweeper logic puzzle. Players mark mines and safe cells from fixed number clues, and the core game runs without a backend.",
+      zh: "一个不用安装就能玩的在线扫雷。玩家根据数字线索标记雷和安全格，核心玩法不依赖后端。",
+      en: "A Minesweeper game that runs directly in the browser. Players mark mines and safe cells from the number clues, and the core game does not need a backend.",
     },
     technical: {
       zh: ["前端处理棋盘渲染、标记、计时、难度和题面切换。", "整理 45 个 puzzle，并保留 puzzle_audit.py 检查题面性质。", "Supabase 排行榜可选，localStorage 提供本地兜底。"],
@@ -447,18 +397,15 @@ function localized(value) {
   return value[activeLanguage];
 }
 
-function tagList(tags, className = "tag-list") {
-  return `<div class="${className}">${tags.map((tag) => `<span>${tag}</span>`).join("")}</div>`;
+function tagLine(tags) {
+  return `<p class="tech-line">${tags.join(" · ")}</p>`;
 }
 
-function projectActions(project, context = "featured") {
-  const linkClass = context === "featured" ? "project-action" : "repo-action";
-  const primaryClass = context === "featured" ? "project-action-primary" : "";
-  const liveClass = context === "featured" ? "project-action-live" : "repo-action-live";
+function projectActions(project) {
   return `
-    <div class="${context === "featured" ? "project-actions" : "repo-actions"}">
-      <a class="${linkClass} ${primaryClass}" href="${project.url}" target="_blank" rel="noreferrer">${context === "featured" ? t("openRepository") : t("repository")} <span aria-hidden="true">↗</span></a>
-      ${project.liveUrl ? `<a class="${linkClass} ${liveClass}" href="${project.liveUrl}" target="_blank" rel="noreferrer">${context === "featured" ? t("openLive") : t("live")} <span aria-hidden="true">↗</span></a>` : ""}
+    <div class="project-actions">
+      <a class="project-link" href="${project.url}" target="_blank" rel="noreferrer">${t("repository")} <span aria-hidden="true">↗</span></a>
+      ${project.liveUrl ? `<a class="project-link" href="${project.liveUrl}" target="_blank" rel="noreferrer">${t("live")} <span aria-hidden="true">↗</span></a>` : ""}
     </div>
   `;
 }
@@ -468,17 +415,15 @@ function renderFeaturedProjects() {
   featuredContainer.innerHTML = featured
     .map(
       (project) => `
-        <article class="case-study">
-          <span class="case-number">${String(project.featured).padStart(2, "0")}</span>
-          <figure class="case-media">
+        <article class="project-feature case-study">
+          <a class="project-media" href="${project.liveUrl || project.url}" target="_blank" rel="noreferrer" aria-label="${project.title}">
             <img src="${project.image}" alt="${project.title} ${t("projectPreview")}" width="1280" height="720" loading="lazy" decoding="async" />
-          </figure>
-          <div class="case-copy">
-            <span class="case-kicker">${t("selectedWork")} / ${localized(categoryNames[project.category])}</span>
+          </a>
+          <div class="project-copy">
+            <span class="project-kind">${localized(categoryNames[project.category])}</span>
             <h3>${project.title}</h3>
-            <p class="case-summary">${localized(project.overview)}</p>
-            <p class="case-evidence">${localized(project.evidence)}</p>
-            ${tagList(project.tags)}
+            <p class="project-summary">${localized(project.overview)}</p>
+            ${tagLine(project.tags)}
             ${projectActions(project)}
           </div>
         </article>
@@ -514,33 +459,25 @@ function renderProjectList() {
     projectList.innerHTML = `<p class="empty-state">${t("emptyState")}</p>`;
   } else {
     projectList.innerHTML = shown
-      .map((project, index) => {
+      .map((project) => {
         const isExpanded = expandedProject === project.name;
         return `
-          <article class="repo-row">
-            <span class="repo-index">${String(index + 1).padStart(2, "0")}</span>
-            <div class="repo-main">
-              <span class="repo-category">${project.featured ? t("selectedPrefix") : ""}${localized(categoryNames[project.category])}</span>
+          <article class="project-row repo-row" data-project-row>
+            <span class="project-row-category">${localized(categoryNames[project.category])}</span>
+            <div class="project-row-main">
               <h3>${project.title}</h3>
-              <p class="repo-summary">${localized(project.overview)}</p>
+              <p class="project-row-summary">${localized(project.overview)}</p>
             </div>
-            ${tagList(project.tags, "repo-tags")}
-            <div class="repo-actions">
-              <button class="detail-toggle" type="button" data-project="${project.name}" aria-expanded="${isExpanded}">${isExpanded ? t("collapse") : t("expand")}</button>
-              <a class="repo-action" href="${project.url}" target="_blank" rel="noreferrer">${t("repository")} <span aria-hidden="true">↗</span></a>
-              ${project.liveUrl ? `<a class="repo-action repo-action-live" href="${project.liveUrl}" target="_blank" rel="noreferrer">${t("live")} <span aria-hidden="true">↗</span></a>` : ""}
+            <div class="row-actions">
+              <button class="detail-toggle" type="button" data-project="${project.name}" data-project-detail aria-expanded="${isExpanded}">${isExpanded ? t("hideNotes") : t("notes")}</button>
+              <a class="project-link" href="${project.url}" target="_blank" rel="noreferrer">${t("repository")} <span aria-hidden="true">↗</span></a>
+              ${project.liveUrl ? `<a class="project-link" href="${project.liveUrl}" target="_blank" rel="noreferrer">${t("live")} <span aria-hidden="true">↗</span></a>` : ""}
             </div>
             ${
               isExpanded
-                ? `<div class="repo-detail">
-                    <div>
-                      <h4>${t("technicalNotes")}</h4>
-                      <ul>${localized(project.technical).map((item) => `<li>${item}</li>`).join("")}</ul>
-                    </div>
-                    <div>
-                      <h4>${t("publicEvidence")}</h4>
-                      <p class="repo-evidence">${localized(project.evidence)}</p>
-                    </div>
+                ? `<div class="project-detail">
+                    <h4>${t("technicalNotes")}</h4>
+                    <ul>${localized(project.technical).map((item) => `<li>${item}</li>`).join("")}</ul>
                   </div>`
                 : ""
             }
@@ -584,7 +521,7 @@ function applyLanguage(language) {
 function updateThemeLabel() {
   const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   themeToggle.setAttribute("aria-label", t(nextTheme === "dark" ? "themeToggleDark" : "themeToggleLight"));
-  themeMeta.setAttribute("content", document.documentElement.dataset.theme === "dark" ? "#0b0d10" : "#f7f8fa");
+  themeMeta.setAttribute("content", document.documentElement.dataset.theme === "dark" ? "#171917" : "#f7f7f4");
 }
 
 function setTheme(theme) {
@@ -632,15 +569,5 @@ resetSearch.addEventListener("click", () => {
   renderProjectList();
   searchInput.focus();
 });
-
-document.addEventListener(
-  "error",
-  (event) => {
-    if (!(event.target instanceof HTMLImageElement)) return;
-    event.target.style.opacity = "0.25";
-    event.target.parentElement?.classList.add("image-failed");
-  },
-  true,
-);
 
 applyLanguage(activeLanguage);

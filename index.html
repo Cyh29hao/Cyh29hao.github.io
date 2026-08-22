@@ -3,28 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="陈云海 / Cyh29hao 的技术作品主页，公开项目覆盖硬件 AI、嵌入式系统、MATLAB 建模仿真、Python 工具和 Web 交付。"
-    />
+    <meta name="description" content="陈云海的个人主页：嵌入式、D2NN 复现、软件工具，以及全部公开 GitHub 项目。" />
     <meta name="author" content="Chen Yunhai / Cyh29hao" />
-    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="theme-color" content="#f7f7f4" />
     <link rel="canonical" href="https://cyh29hao.github.io/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Cyh29hao Technical Portfolio" />
-    <meta property="og:title" content="陈云海 / Cyh29hao - 技术作品主页" />
-    <meta
-      property="og:description"
-      content="硬件 AI、嵌入式系统、MATLAB 建模仿真、Python 工具和 Web 项目的公开技术作品集。"
-    />
+    <meta property="og:site_name" content="Chen Yunhai / Cyh29hao" />
+    <meta property="og:title" content="陈云海 / Cyh29hao" />
+    <meta property="og:description" content="嵌入式、D2NN 复现、软件工具，以及全部公开 GitHub 项目。" />
     <meta property="og:url" content="https://cyh29hao.github.io/" />
     <meta name="twitter:card" content="summary" />
-    <title>陈云海 / Cyh29hao - 技术作品主页</title>
+    <title>陈云海 / Cyh29hao</title>
     <script>
       (() => {
-        const storedTheme = localStorage.getItem("portfolio-theme");
-        const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.dataset.theme = storedTheme || preferredTheme;
+        const saved = localStorage.getItem("portfolio-theme");
+        const system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved || system;
       })();
     </script>
     <link rel="stylesheet" href="./styles.css" />
@@ -33,18 +27,14 @@
     <a class="skip-link" href="#main" data-i18n="skipLink">跳到主要内容</a>
 
     <header class="site-header" aria-label="页面导航" data-i18n-aria="navLabel">
-      <a class="brand" href="#top" aria-label="回到顶部" data-i18n-aria="backToTop">
-        <span class="brand-mark" aria-hidden="true">CYH</span>
-        <span class="brand-copy">
-          <strong>陈云海</strong>
-          <small>Cyh29hao</small>
-        </span>
+      <a class="site-name" href="#top" aria-label="回到顶部" data-i18n-aria="backToTop">
+        <strong>陈云海</strong>
+        <span>Cyh29hao</span>
       </a>
 
-      <nav class="nav-links" aria-label="主要分区" data-i18n-aria="primaryNavLabel">
+      <nav class="main-nav" aria-label="主要分区" data-i18n-aria="primaryNavLabel">
         <a href="#work" data-i18n="navWork">项目</a>
-        <a href="#capabilities" data-i18n="navCapabilities">能力</a>
-        <a href="#repositories" data-i18n="navRepositories">仓库</a>
+        <a href="#archive" data-i18n="navArchive">全部</a>
         <a href="#about" data-i18n="navAbout">关于</a>
       </nav>
 
@@ -54,11 +44,11 @@
           <button type="button" data-language="en" aria-pressed="false">EN</button>
         </div>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式" data-i18n-aria="themeToggleDark">
-          <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
           </svg>
-          <svg class="theme-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
           </svg>
         </button>
@@ -66,47 +56,20 @@
     </header>
 
     <main id="main">
-      <section id="top" class="hero" aria-labelledby="hero-title">
-        <div class="shell hero-shell">
-          <div class="hero-index" aria-label="基本信息" data-i18n-aria="identityLabel">
-            <span>2024 / SJTU IC</span>
-            <span data-i18n="heroLocation">上海，中国</span>
-            <span class="availability"><i aria-hidden="true"></i><span data-i18n="heroStatus">公开作品持续整理中</span></span>
-          </div>
-
-          <div class="hero-copy">
-            <p class="section-code">PORTFOLIO / 01</p>
-            <h1 id="hero-title">陈云海<span>Cyh29hao</span></h1>
-            <p class="hero-statement" data-i18n="heroStatement">
-              把模型、嵌入式硬件和软件工具，做成可运行、可复查的工程项目。
-            </p>
-            <p class="hero-context" data-i18n="heroContext">
-              上海交通大学集成电路学院 2024 级本科生。公开工作集中在硬件 AI、嵌入式系统、建模仿真和软件交付。
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#work">
-                <span data-i18n="viewSelected">查看精选项目</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-              <a class="button button-quiet" href="https://github.com/Cyh29hao" target="_blank" rel="noreferrer">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="signal-rail" aria-label="项目预览" data-i18n-aria="projectPreviewLabel">
-            <a class="signal-project signal-project-large" href="https://github.com/Cyh29hao/Smart-Networked-Clock-System" target="_blank" rel="noreferrer">
-              <img src="./assets/previews/smart-clock.png" alt="智能联网时钟上位机界面" data-i18n-alt="smartClockAlt" width="1280" height="720" />
-              <span class="signal-meta"><b>01</b><span data-i18n="signalClock">嵌入式系统 / 智能联网时钟</span><i aria-hidden="true">↗</i></span>
-            </a>
-            <a class="signal-project" href="https://github.com/Cyh29hao/D2NN-ViT-KD-Ver11r-Reproducible" target="_blank" rel="noreferrer">
-              <img src="./assets/previews/d2nn-ver11r.png" alt="D2NN Ver11r 公开复现仓库预览" data-i18n-alt="d2nnAlt" width="1280" height="720" />
-              <span class="signal-meta"><b>02</b><span data-i18n="signalD2nn">硬件 AI / D2NN 复现</span><i aria-hidden="true">↗</i></span>
-            </a>
-            <a class="signal-project" href="https://opticompt-lab.sjtu.edu.cn" target="_blank" rel="noreferrer">
-              <img src="./assets/previews/lab-site.png" alt="上海交通大学光电智能计算实验室网站" data-i18n-alt="labAlt" width="1280" height="720" />
-              <span class="signal-meta"><b>03</b><span data-i18n="signalLab">Web 交付 / 实验室网站</span><i aria-hidden="true">↗</i></span>
-            </a>
+      <section id="top" class="intro" aria-labelledby="intro-title">
+        <div class="shell intro-inner">
+          <p class="intro-note" data-i18n="introNote">上海 · 本科在读</p>
+          <h1 id="intro-title" data-i18n="introTitle">你好，我是陈云海。</h1>
+          <p class="intro-lead" data-i18n="introLead">
+            我在上海交通大学集成电路学院读本科。最近主要在做嵌入式、D2NN 复现，也写一些自己或身边的人会实际用到的小工具。
+          </p>
+          <p class="intro-body" data-i18n="introBody">
+            这个网站把我做过的项目集中放在一起。下面先列最近的几项，再往后是全部公开仓库。
+          </p>
+          <div class="intro-links" aria-label="常用链接" data-i18n-aria="quickLinksLabel">
+            <a href="https://github.com/Cyh29hao" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://opticompt-lab.sjtu.edu.cn" target="_blank" rel="noreferrer"><span data-i18n="labWebsite">实验室网站</span> <span aria-hidden="true">↗</span></a>
+            <a href="https://cyh29hao.github.io/Static-Online-Minesweeper-Game/" target="_blank" rel="noreferrer"><span data-i18n="minesweeperOnline">在线扫雷</span> <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -114,128 +77,84 @@
       <section id="work" class="section work-section" aria-labelledby="work-title">
         <div class="shell">
           <header class="section-heading">
-            <p class="section-code">SELECTED WORK / 02</p>
-            <div>
-              <h2 id="work-title" data-i18n="workTitle">精选项目</h2>
-              <p data-i18n="workIntro">优先展示有完整代码、运行说明、截图或线上版本的项目。</p>
-            </div>
+            <h2 id="work-title" data-i18n="workTitle">最近做的</h2>
+            <p data-i18n="workIntro">四个比较适合从这里打开的项目。</p>
           </header>
           <div id="featuredProjects" class="featured-projects"></div>
         </div>
       </section>
 
-      <section id="capabilities" class="section capabilities-section" aria-labelledby="capabilities-title">
+      <section id="archive" class="section archive-section" aria-labelledby="archive-title">
         <div class="shell">
-          <header class="section-heading">
-            <p class="section-code">CAPABILITIES / 03</p>
+          <header class="section-heading archive-heading">
             <div>
-              <h2 id="capabilities-title" data-i18n="capabilitiesTitle">能力与证据</h2>
-              <p data-i18n="capabilitiesIntro">不是技能词云，而是技术、使用场景与公开材料之间的对应关系。</p>
+              <h2 id="archive-title" data-i18n="archiveTitle">全部项目</h2>
+              <p data-i18n="archiveIntro">目前公开的 19 个仓库。可以按方向筛选，也可以直接搜索。</p>
             </div>
+            <p id="projectCount" class="project-count" aria-live="polite"></p>
           </header>
 
-          <div class="evidence-matrix" role="table" aria-label="技术能力与项目证据" data-i18n-aria="evidenceTableLabel">
-            <div class="evidence-head" role="row">
-              <span role="columnheader" data-i18n="matrixArea">方向</span>
-              <span role="columnheader" data-i18n="matrixTools">技术与方法</span>
-              <span role="columnheader" data-i18n="matrixEvidence">项目证据</span>
-            </div>
-            <div class="evidence-row" role="row">
-              <strong role="cell" data-i18n="capEmbedded">嵌入式与软硬件系统</strong>
-              <span role="cell">C · TM4C1294 · Energia · UART · TimerA · LM75BD · HX711</span>
-              <span role="cell" data-i18n="capEmbeddedEvidence">智能联网时钟、ARM 温度采集与传输、电子秤、饮水机状态机</span>
-            </div>
-            <div class="evidence-row" role="row">
-              <strong role="cell" data-i18n="capHardwareAi">硬件 AI 与机器学习复现</strong>
-              <span role="cell">PyTorch · Jupyter · D2NN · ViT · Knowledge Distillation</span>
-              <span role="cell" data-i18n="capHardwareAiEvidence">D2NN Ver11r、阶段归档、个人研究练习与 CPU smoke test</span>
-            </div>
-            <div class="evidence-row" role="row">
-              <strong role="cell" data-i18n="capSoftware">软件工具与 Web 交付</strong>
-              <span role="cell">Python · PyQt5 · FastAPI · SQLite · HTML/CSS/JS · GitHub Pages</span>
-              <span role="cell" data-i18n="capSoftwareEvidence">航运工具、Excel 同步、实验室网站、在线扫雷</span>
-            </div>
-            <div class="evidence-row" role="row">
-              <strong role="cell" data-i18n="capModeling">建模、仿真与数据处理</strong>
-              <span role="cell">MATLAB · Monte Carlo · Spline · Optimization · FFT · Statistics</span>
-              <span role="cell" data-i18n="capModelingEvidence">工程建模案例、信号处理课程项目、卡牌平衡统计</span>
-            </div>
-            <div class="evidence-row" role="row">
-              <strong role="cell" data-i18n="capAiWorkflow">AI-assisted Development</strong>
-              <span role="cell">Codex · AGENTS.md · Context Design · Validation · Versioning</span>
-              <span role="cell" data-i18n="capAiWorkflowEvidence">Shuixian Skill、公开整理流程、CTF 辅助边界记录</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="repositories" class="section repository-section" aria-labelledby="repositories-title">
-        <div class="shell">
-          <header class="section-heading">
-            <p class="section-code">REPOSITORY INDEX / 04</p>
-            <div>
-              <h2 id="repositories-title" data-i18n="repositoriesTitle">公开仓库索引</h2>
-              <p data-i18n="repositoriesIntro">按方向筛选、搜索项目，并在原位查看技术要点。</p>
-            </div>
-          </header>
-
-          <div class="repository-controls">
+          <div class="archive-controls">
             <div class="filter-group" role="group" aria-label="按方向筛选" data-i18n-aria="filterLabel">
               <button class="filter-button active" type="button" data-filter="all" data-i18n="filterAll">全部</button>
-              <button class="filter-button" type="button" data-filter="ai-hardware" data-i18n="filterHardwareAi">硬件 AI</button>
+              <button class="filter-button" type="button" data-filter="ai-hardware" data-i18n="filterHardwareAi">D2NN / 光电</button>
               <button class="filter-button" type="button" data-filter="embedded" data-i18n="filterEmbedded">嵌入式</button>
               <button class="filter-button" type="button" data-filter="software" data-i18n="filterSoftware">软件 / Web</button>
               <button class="filter-button" type="button" data-filter="modeling" data-i18n="filterModeling">建模 / 数据</button>
               <button class="filter-button" type="button" data-filter="other" data-i18n="filterOther">其他</button>
             </div>
             <label class="search-box">
-              <span class="sr-only" data-i18n="searchLabel">搜索仓库</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-              <input id="projectSearch" type="search" placeholder="搜索技术、项目或仓库" data-i18n-placeholder="searchPlaceholder" />
+              <span class="sr-only" data-i18n="searchLabel">搜索项目</span>
+              <input id="projectSearch" type="search" placeholder="搜索项目或技术" data-i18n-placeholder="searchPlaceholder" />
             </label>
+            <button id="resetSearch" class="reset-button" type="button" data-i18n="resetFilters">重置</button>
           </div>
 
-          <div class="repository-status">
-            <p id="projectCount" aria-live="polite"></p>
-            <button id="resetSearch" type="button" data-i18n="resetFilters">重置筛选</button>
+          <div id="projectList" class="project-list" aria-label="公开项目" data-i18n-aria="repositoryListLabel"></div>
+        </div>
+      </section>
+
+      <section class="section tools-section" aria-labelledby="tools-title">
+        <div class="shell simple-grid">
+          <div>
+            <h2 id="tools-title" data-i18n="toolsTitle">用过的东西</h2>
+            <p data-i18n="toolsIntro">这些不是熟练度排名，只是我在项目里确实用到过的工具。</p>
           </div>
-          <div id="projectList" class="repository-list" aria-label="公开项目索引" data-i18n-aria="repositoryListLabel"></div>
+          <div class="tool-groups">
+            <article>
+              <h3 data-i18n="toolsEmbedded">嵌入式</h3>
+              <p>C · ARM / TM4C · Keil · Energia · UART · I2C · TimerA · LM75BD · HX711</p>
+            </article>
+            <article>
+              <h3 data-i18n="toolsSoftware">软件与网页</h3>
+              <p>Python · PyQt5 · FastAPI · SQLite · HTML · CSS · JavaScript · GitHub Pages</p>
+            </article>
+            <article>
+              <h3 data-i18n="toolsModeling">建模与实验</h3>
+              <p>PyTorch · Jupyter · MATLAB · Monte Carlo · FFT · Statistics · Selenium · LaTeX</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section id="about" class="section about-section" aria-labelledby="about-title">
-        <div class="shell about-grid">
+        <div class="shell simple-grid">
           <div>
-            <p class="section-code">ABOUT / 05</p>
-            <h2 id="about-title" data-i18n="aboutTitle">补充背景</h2>
+            <h2 id="about-title" data-i18n="aboutTitle">关于我</h2>
           </div>
           <div class="about-copy">
-            <p class="about-lead" data-i18n="aboutLead">
-              我目前在上海交通大学集成电路学院学习，偏向通过课程、实验和公开项目建立工程能力。
-            </p>
-            <div class="timeline">
-              <article>
-                <span>2024 —</span>
-                <div><h3 data-i18n="timelineUniversity">上海交通大学 · 集成电路学院</h3><p data-i18n="timelineUniversityText">电路、电子技术、电磁场、信号与系统等课程和实验背景。</p></div>
-              </article>
-              <article>
-                <span>2026</span>
-                <div><h3>SJTUCTF 2026</h3><p data-i18n="timelineCtfText">线上赛与线下赛均获二等奖；公开复盘标注 AI 辅助边界。</p></div>
-              </article>
-              <article>
-                <span data-i18n="ongoing">持续</span>
-                <div><h3 data-i18n="timelineOpenSource">公开整理与技术表达</h3><p data-i18n="timelineOpenSourceText">整理可复查代码、运行边界、实验记录和技术写作。</p></div>
-              </article>
-            </div>
+            <p data-i18n="aboutBodyOne">我目前是上海交通大学集成电路学院 2024 级本科生。课程和项目里接触得最多的是电路、嵌入式和信号处理；课外则在整理 D2NN 复现，也给实际使用场景写过桌面工具和网页。</p>
+            <p data-i18n="aboutBodyTwo">2026 年参加 SJTUCTF，线上赛和线下赛均获二等奖。公开仓库只放适合公开的版本；课程数据、模型权重或业务材料不方便上传时，我会在对应 README 里说明。</p>
           </div>
         </div>
       </section>
 
-      <section id="contact" class="contact-section" aria-labelledby="contact-title">
-        <div class="shell contact-grid">
+      <section class="contact-section" aria-labelledby="contact-title">
+        <div class="shell contact-inner">
           <div>
-            <p class="section-code">CONTACT / 06</p>
-            <h2 id="contact-title" data-i18n="contactTitle">从项目开始交流。</h2>
+            <h2 id="contact-title" data-i18n="contactTitle">联系</h2>
+            <p data-i18n="contactText">邮件最方便，也可以直接从 GitHub 找到我。</p>
           </div>
           <div class="contact-links">
             <a href="mailto:cyh29hao@sjtu.edu.cn">cyh29hao@sjtu.edu.cn <span aria-hidden="true">↗</span></a>
@@ -246,9 +165,9 @@
     </main>
 
     <footer class="site-footer">
-      <div class="shell footer-grid">
-        <span>© 2026 Chen Yunhai / Cyh29hao</span>
-        <a href="https://github.com/Cyh29hao/Cyh29hao.github.io" target="_blank" rel="noreferrer" data-i18n="sourceLink">查看本站源码 ↗</a>
+      <div class="shell footer-inner">
+        <span>© 2026 Chen Yunhai</span>
+        <a href="https://github.com/Cyh29hao/Cyh29hao.github.io" target="_blank" rel="noreferrer" data-i18n="sourceLink">本站源码 ↗</a>
       </div>
     </footer>
 
