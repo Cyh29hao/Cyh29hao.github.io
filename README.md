@@ -8,13 +8,13 @@
 
 这是陈云海（Cyh29hao）的 GitHub 账号主页仓库，发布地址为 [cyh29hao.github.io](https://cyh29hao.github.io/)。主页以公开仓库和可直接访问的项目为依据，整理硬件 AI、嵌入式系统、MATLAB 建模仿真、Python 工具、Web 交付和 AI-assisted development 等实践。
 
-页面包含精选项目、技术栈与证据、可筛选仓库索引、补充经历和联系方式。完整的整理来源与项目说明同时保留在 [my-Tech-Stack-202606](https://github.com/Cyh29hao/my-Tech-Stack-202606)。
+页面采用项目优先的编辑式布局，包含真实项目预览、精选案例、能力证据矩阵、可筛选仓库索引、中英切换和明暗主题。完整的整理来源与项目说明同时保留在 [my-Tech-Stack-202606](https://github.com/Cyh29hao/my-Tech-Stack-202606)，设计约束记录在 [DESIGN.md](./DESIGN.md)。
 
 ## English
 
 This repository powers the GitHub account website for Chen Yunhai (Cyh29hao), published at [cyh29hao.github.io](https://cyh29hao.github.io/). The portfolio is grounded in public repositories and live projects across hardware AI, embedded systems, MATLAB modeling and simulation, Python tools, web delivery, and AI-assisted development.
 
-It is designed as an open-source-work-oriented personal homepage rather than a long tech-stack checklist. The page introduces who I am, what I work on, which projects are most worth opening first, and which public repositories support each ability claim.
+It is designed as a project-first technical portfolio rather than a long tech-stack checklist. The editorial interface leads with real project previews, selected case studies, an evidence matrix, a searchable repository index, full Chinese/English switching, and paired light/dark themes. The design contract is maintained in [DESIGN.md](./DESIGN.md).
 
 > Last refreshed: 2026-08-22, UTC+8. This README is based on public GitHub repositories plus a small amount of resume context from local profile materials. Private contact details and non-public files are intentionally not included.
 
