@@ -12,7 +12,7 @@ const translations = {
     themeToggleDark: "切换深色模式",
     themeToggleLight: "切换浅色模式",
     workTitle: "最近做的",
-    workIntro: "四个比较适合从这里打开的项目。",
+    workIntro: "最近比较完整的四项工作。",
     filterLabel: "按方向筛选",
     filterAll: "全部",
     filterHardwareAi: "D2NN / 光电",
@@ -55,6 +55,10 @@ const translations = {
     contactText: "邮件最方便，也可以直接从 GitHub 找到我。",
     notes: "展开",
     hideNotes: "收起",
+    featuredLabel: "重点项目",
+    showMore: (remaining) => `继续看其余 ${remaining} 个`,
+    showLess: "收起全部项目",
+    shuffleProject: "随便看看",
   },
   en: {
     skipLink: "Skip to main content",
@@ -69,7 +73,7 @@ const translations = {
     themeToggleDark: "Switch to dark theme",
     themeToggleLight: "Switch to light theme",
     workTitle: "Recent work",
-    workIntro: "Four projects that are good places to start.",
+    workIntro: "Four of my more complete recent projects.",
     filterLabel: "Filter by direction",
     filterAll: "All",
     filterHardwareAi: "D2NN / Photonics",
@@ -112,6 +116,10 @@ const translations = {
     contactText: "Email works best. You can also find me directly on GitHub.",
     notes: "Notes",
     hideNotes: "Close",
+    featuredLabel: "Featured projects",
+    showMore: (remaining) => `Show ${remaining} more`,
+    showLess: "Show fewer projects",
+    shuffleProject: "Pick one for me",
   },
 };
 
@@ -380,6 +388,8 @@ const projectList = document.querySelector("#projectList");
 const projectCount = document.querySelector("#projectCount");
 const searchInput = document.querySelector("#projectSearch");
 const resetSearch = document.querySelector("#resetSearch");
+const toggleArchive = document.querySelector("#toggleArchive");
+const shuffleProject = document.querySelector("#shuffleProject");
 const filterButtons = [...document.querySelectorAll(".filter-button")];
 const languageButtons = [...document.querySelectorAll("[data-language]")];
 const themeToggle = document.querySelector("#themeToggle");
@@ -388,6 +398,10 @@ const themeMeta = document.querySelector('meta[name="theme-color"]');
 let activeLanguage = localStorage.getItem("portfolio-language") || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
 let activeFilter = "all";
 let expandedProject = "";
+let activeFeatured = projects.find((project) => project.featured === 1).name;
+let archiveExpanded = false;
+
+const archiveLimit = 7;
 
 function t(key) {
   return translations[activeLanguage][key];
@@ -412,24 +426,55 @@ function projectActions(project) {
 
 function renderFeaturedProjects() {
   const featured = projects.filter((project) => project.featured).sort((a, b) => a.featured - b.featured);
-  featuredContainer.innerHTML = featured
-    .map(
-      (project) => `
-        <article class="project-feature case-study">
-          <a class="project-media" href="${project.liveUrl || project.url}" target="_blank" rel="noreferrer" aria-label="${project.title}">
-            <img src="${project.image}" alt="${project.title} ${t("projectPreview")}" width="1280" height="720" loading="lazy" decoding="async" />
-          </a>
-          <div class="project-copy">
-            <span class="project-kind">${localized(categoryNames[project.category])}</span>
-            <h3>${project.title}</h3>
-            <p class="project-summary">${localized(project.overview)}</p>
-            ${tagLine(project.tags)}
-            ${projectActions(project)}
-          </div>
-        </article>
-      `,
-    )
-    .join("");
+  const activeProject = featured.find((project) => project.name === activeFeatured) || featured[0];
+  const activeIndex = featured.indexOf(activeProject);
+  activeFeatured = activeProject.name;
+
+  featuredContainer.innerHTML = `
+    <div class="project-spotlight">
+      <div class="spotlight-tabs" role="tablist" aria-label="${t("featuredLabel")}">
+        ${featured
+          .map(
+            (project, index) => `
+              <button
+                id="featured-tab-${index}"
+                class="spotlight-tab"
+                type="button"
+                role="tab"
+                data-featured-project="${project.name}"
+                data-category="${project.category}"
+                aria-controls="featuredPanel"
+                aria-selected="${project.name === activeProject.name}"
+                tabindex="${project.name === activeProject.name ? "0" : "-1"}"
+              >
+                <span>${localized(categoryNames[project.category])}</span>
+                <strong>${project.title}</strong>
+              </button>
+            `,
+          )
+          .join("")}
+      </div>
+
+      <article
+        id="featuredPanel"
+        class="spotlight-panel"
+        role="tabpanel"
+        aria-labelledby="featured-tab-${activeIndex}"
+        data-category="${activeProject.category}"
+      >
+        <a class="project-media spotlight-media" href="${activeProject.liveUrl || activeProject.url}" target="_blank" rel="noreferrer" aria-label="${activeProject.title}">
+          <img src="${activeProject.image}" alt="${activeProject.title} ${t("projectPreview")}" width="1280" height="720" decoding="async" />
+        </a>
+        <div class="project-copy spotlight-copy">
+          <span class="project-kind">${localized(categoryNames[activeProject.category])}</span>
+          <h3>${activeProject.title}</h3>
+          <p class="project-summary">${localized(activeProject.overview)}</p>
+          ${tagLine(activeProject.tags)}
+          ${projectActions(activeProject)}
+        </div>
+      </article>
+    </div>
+  `;
 }
 
 function projectMatches(project, query) {
@@ -453,7 +498,9 @@ function projectMatches(project, query) {
 
 function renderProjectList() {
   const query = searchInput.value.trim();
-  const shown = projects.filter((project) => projectMatches(project, query));
+  const matched = projects.filter((project) => projectMatches(project, query));
+  const isCompact = activeFilter === "all" && !query && !archiveExpanded;
+  const shown = isCompact ? matched.slice(0, archiveLimit) : matched;
 
   if (!shown.length) {
     projectList.innerHTML = `<p class="empty-state">${t("emptyState")}</p>`;
@@ -462,7 +509,7 @@ function renderProjectList() {
       .map((project) => {
         const isExpanded = expandedProject === project.name;
         return `
-          <article class="project-row repo-row" data-project-row>
+          <article class="project-row repo-row" data-project-row data-project-name="${project.name}">
             <span class="project-row-category">${localized(categoryNames[project.category])}</span>
             <div class="project-row-main">
               <h3>${project.title}</h3>
@@ -488,6 +535,18 @@ function renderProjectList() {
   }
 
   projectCount.textContent = t("count")(shown.length, projects.length);
+  const canToggleArchive = activeFilter === "all" && !query && matched.length > archiveLimit;
+  toggleArchive.hidden = !canToggleArchive;
+  toggleArchive.setAttribute("aria-expanded", String(archiveExpanded));
+  toggleArchive.textContent = archiveExpanded ? t("showLess") : t("showMore")(matched.length - archiveLimit);
+}
+
+function selectFeaturedProject(projectName, shouldFocus = false) {
+  activeFeatured = projectName;
+  renderFeaturedProjects();
+  if (shouldFocus) {
+    featuredContainer.querySelector(`[data-featured-project="${projectName}"]`)?.focus();
+  }
 }
 
 function applyLanguage(language) {
@@ -541,10 +600,35 @@ themeToggle.addEventListener("click", () => {
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     activeFilter = button.dataset.filter;
+    archiveExpanded = false;
     filterButtons.forEach((item) => item.classList.toggle("active", item === button));
     expandedProject = "";
     renderProjectList();
   });
+});
+
+featuredContainer.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-featured-project]");
+  if (!button) return;
+  selectFeaturedProject(button.dataset.featuredProject, true);
+});
+
+featuredContainer.addEventListener("keydown", (event) => {
+  const button = event.target.closest("[data-featured-project]");
+  if (!button) return;
+
+  const tabs = [...featuredContainer.querySelectorAll("[data-featured-project]")];
+  const currentIndex = tabs.indexOf(button);
+  let nextIndex;
+
+  if (event.key === "ArrowDown" || event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+  if (event.key === "ArrowUp" || event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+  if (event.key === "Home") nextIndex = 0;
+  if (event.key === "End") nextIndex = tabs.length - 1;
+  if (nextIndex === undefined) return;
+
+  event.preventDefault();
+  selectFeaturedProject(tabs[nextIndex].dataset.featuredProject, true);
 });
 
 projectList.addEventListener("click", (event) => {
@@ -557,17 +641,42 @@ projectList.addEventListener("click", (event) => {
 });
 
 searchInput.addEventListener("input", () => {
+  archiveExpanded = false;
   expandedProject = "";
   renderProjectList();
 });
 
 resetSearch.addEventListener("click", () => {
   activeFilter = "all";
+  archiveExpanded = false;
   expandedProject = "";
   searchInput.value = "";
   filterButtons.forEach((button) => button.classList.toggle("active", button.dataset.filter === "all"));
   renderProjectList();
   searchInput.focus();
+});
+
+toggleArchive.addEventListener("click", () => {
+  archiveExpanded = !archiveExpanded;
+  expandedProject = "";
+  renderProjectList();
+  toggleArchive.focus();
+});
+
+shuffleProject.addEventListener("click", () => {
+  const pickedProject = projects[Math.floor(Math.random() * projects.length)];
+  activeFilter = "all";
+  archiveExpanded = true;
+  expandedProject = pickedProject.name;
+  searchInput.value = "";
+  filterButtons.forEach((button) => button.classList.toggle("active", button.dataset.filter === "all"));
+  renderProjectList();
+
+  requestAnimationFrame(() => {
+    const pickedRow = projectList.querySelector(`[data-project-name="${pickedProject.name}"]`);
+    pickedRow?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    pickedRow?.querySelector("[data-project-detail]")?.focus({ preventScroll: true });
+  });
 });
 
 applyLanguage(activeLanguage);
