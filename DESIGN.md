@@ -2,7 +2,7 @@
 
 ## Source of truth
 - Status: Active
-- Last refreshed: 2026-08-23
+- Last refreshed: 2026-08-26
 - Primary product surface: `https://cyh29hao.github.io/`
 - Evidence reviewed: the previous site; local writing-profile notes and resume summary; project screenshots; public homepages by Anthony Fu, Evan You, Kailash Nadh, Lee Robinson, Rauno Freiberg, and computer-engineering student Connor Hohlen.
 
@@ -32,12 +32,13 @@
 - Keep the frame quiet. Navigation and controls should help reading, not become the visual subject.
 - Keep one small personal detail or opinion where it is true; remove generic professional language.
 - Use progressive disclosure for depth. The first pass stays short; project switching, expansion, search, and random exploration reveal more only when requested.
+- Prefer immediate visual clarity over novelty. Selected controls, section boundaries, project titles, and primary links must be identifiable without relying on hover or careful reading.
 - Tradeoff: the page gives less “portfolio spectacle” in exchange for a clearer sense of who maintains it.
 
 ## Visual language
 - Color: neutral paper-white and charcoal; muted green for links and focus; a restrained rust color for occasional secondary emphasis. Dark mode uses the same hierarchy.
 - Typography: system sans-serif for dependable Chinese and English rendering. Monospace appears only for compact technical lists.
-- Spacing/layout rhythm: 8px base rhythm, 1040px maximum width, 64-72 character reading measure, and generous separation between projects.
+- Spacing/layout rhythm: 8px base rhythm, 1040px maximum width, 64-72 character reading measure, clear section boundaries, and generous separation between projects.
 - Shape/radius/elevation: 6px or less; thin borders; no decorative shadows.
 - Motion: 160-200ms for hover, project switching, expansion, and theme state; no parallax, scroll choreography, or automatic carousel.
 - Imagery/iconography: real project screenshots. Utility icons follow Lucide stroke geometry.
@@ -45,7 +46,7 @@
 ## Components
 - Existing components to reuse: project data, four screenshots, repository and live URLs, search, filters, language preference, and theme preference.
 - New/changed components: plain text header; first-person introduction; keyboard-accessible project spotlight; compact archive rows; show-more control; random-project action; simple tools list; short about/contact block.
-- Variants and states: Chinese/English, light/dark, selected spotlight project, active filter, compact/full archive, expanded notes, empty search, hover, focus, and pressed.
+- Variants and states: Chinese/English, light/dark, visibly selected spotlight project, high-contrast active filter, compact/full archive, expanded notes, empty search, hover, focus, and pressed.
 - Token ownership: CSS custom properties in `styles.css`; translations, project data, and rendering in `script.js`.
 
 ## Accessibility
