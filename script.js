@@ -1,3 +1,5 @@
+function portfolioRead(key) { try { return localStorage.getItem(key); } catch { return null; } }
+function portfolioWrite(key, value) { try { localStorage.setItem(key, value); } catch {} }
 const translations = {
   zh: {
     skipLink: "跳到主要内容",
@@ -395,7 +397,8 @@ const languageButtons = [...document.querySelectorAll("[data-language]")];
 const themeToggle = document.querySelector("#themeToggle");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-let activeLanguage = localStorage.getItem("portfolio-language") || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
+const savedLanguage = portfolioRead("portfolio-language");
+let activeLanguage = ["zh", "en"].includes(savedLanguage) ? savedLanguage : (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
 let activeFilter = "all";
 let expandedProject = "";
 let activeFeatured = projects.find((project) => project.featured === 1).name;
@@ -551,7 +554,7 @@ function selectFeaturedProject(projectName, shouldFocus = false) {
 
 function applyLanguage(language) {
   activeLanguage = language;
-  localStorage.setItem("portfolio-language", language);
+  portfolioWrite("portfolio-language", language);
   document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
   document.title = t("pageTitle");
   document.querySelector('meta[name="description"]').setAttribute("content", t("pageDescription"));
@@ -585,7 +588,7 @@ function updateThemeLabel() {
 
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem("portfolio-theme", theme);
+  portfolioWrite("portfolio-theme", theme);
   updateThemeLabel();
 }
 

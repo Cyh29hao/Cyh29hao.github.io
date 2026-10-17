@@ -87,3 +87,10 @@
 - [x] Language: the whole page and project descriptions switch together.
 - [x] Theme: light and dark both supported.
 - [x] Live work: lab website and Minesweeper appear as direct links in the introduction, projects, archive, and README.
+
+
+## 2026-10-18: optional personal-story opening
+
+The selected brief adds a separate nine-scene cosmic introduction before the existing portfolio. Its expressive light, larger headings and motion are scoped to `#journey` / `j-*`; the existing quiet portfolio keeps its design and information architecture. First visits show the opening, with an always-visible skip link. Saved visitors and deep links enter the portfolio directly; the replay button reopens the story. No automatic page turns or countdown. Chinese and English share the homepage language; reduced motion, keyboard, touch boundaries and native-dialog focus are supported.
+
+Only existing public project descriptions, links and screenshots are used. The owner approved the new first-person copy and publication on 2026-10-18. No private chat, raw logs, source paths, unpublished experimental data or family materials are migrated. The closing choices reuse existing project filters. Storage failures must not block projects or skipping. New files are `journey.css` and `journey.js`; changes to `script.js` only protect preference reads/writes and validate saved language.
