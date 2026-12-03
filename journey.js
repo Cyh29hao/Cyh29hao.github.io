@@ -18,7 +18,7 @@
     dialog.querySelectorAll('.j-dots button').forEach((b,i)=>b.setAttribute('aria-label',`${i+1}. ${t(`s${i}.name`)}`));
     $('jPageName').textContent=t(`s${current}.name`);$('jLanguage').textContent=language==='zh'?'EN':'中';$('jLanguage').setAttribute('aria-label',t('language'));
     $('jPrevious').setAttribute('aria-label',t('previous'));$('jNext').setAttribute('aria-label',t(current===8?'finish':'next'));
-    $('jSkip').setAttribute('aria-label',language==='zh'?'跳过开场，进入主页':'Skip intro and enter the homepage');
+    $('jSkip').setAttribute('aria-label',language==='zh'?'跳过导览并查看作品':'Skip the introduction and view work');
     replay.textContent=t('replay');$('jMine').setAttribute('aria-label',t('s4.demo'));updateMotion();renderPoint();renderClock();renderMine();scrollHint();
   }
   function go(n,focus=true){
@@ -42,7 +42,7 @@
   $('jLanguage').onclick=()=>document.querySelector(`[data-language="${language==='zh'?'en':'zh'}"]`)?.click();
   document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',renderLanguage));
   dialog.querySelectorAll('[data-j-go]').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.jGo))));
-  dialog.querySelectorAll('[data-j-enter]').forEach(a=>a.addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();enter(a.dataset.jEnter,a.dataset.jEnter?'#archive':'#top')}));
+  dialog.querySelectorAll('[data-j-enter]').forEach(a=>a.addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();enter(a.dataset.jEnter,a.hash||'#top')}));
   $('jPrevious').onclick=()=>go(current-1);$('jNext').onclick=()=>current===8?enter():go(current+1);
   dialog.addEventListener('cancel',e=>{e.preventDefault();enter()});
   dialog.addEventListener('close',()=>{document.documentElement.classList.remove('journey-active');document.body.style.overflow=''});

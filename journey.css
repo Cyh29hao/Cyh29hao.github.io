@@ -80,7 +80,7 @@
   transition: border-color .2s, background-color .2s;
 }
 .j-tools button:hover, .j-tools a:hover { border-color: var(--j-line); background: rgba(234, 242, 255, .06); }
-.j-tools #jSkip { border-color: var(--j-line); padding-inline: 17px; }
+.j-tools #jSkip { border-color: var(--j-accent); color: var(--j-accent); padding-inline: 17px; font-weight: 650; }
 .j-reading {
   min-width: 0;
   min-height: 0;
