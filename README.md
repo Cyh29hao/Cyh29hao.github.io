@@ -1,4 +1,4 @@
-# Chen Yunhai / Cyh29hao
+# GVC · Portfolio
 
 [中文](#中文) · [English](#english)
 
@@ -7,11 +7,11 @@
 这是我的 GitHub 个人主页源码：
 
 - [个人主页](https://cyh29hao.github.io/)
-- [上海交通大学光电智能计算实验室网站](https://opticompt-lab.sjtu.edu.cn)
+- [光电智能计算实验室网站](https://opticompt-lab.sjtu.edu.cn)
 - [在线扫雷](https://cyh29hao.github.io/Static-Online-Minesweeper-Game/)
 - [GitHub](https://github.com/Cyh29hao)
 
-我目前在上海交通大学集成电路学院读本科，关注光电计算、机器学习和软硬件系统。
+我关注光电计算、机器学习和软硬件系统，并把相关技术汇报和项目整理在这里。
 
 主页先展示近期的三次技术汇报，再介绍精选工程与研究。项目档案可以展开、筛选、搜索，也可随机打开一个项目。访客可以直接跳到汇报区，或观看九段个人导览。语言和主题选择保存在浏览器本地。
 
@@ -22,11 +22,11 @@
 This repository contains the source for my GitHub homepage:
 
 - [Personal site](https://cyh29hao.github.io/)
-- [SJTU Intelligent Optoelectronic Computing Lab](https://opticompt-lab.sjtu.edu.cn)
+- [Intelligent Optoelectronic Computing Lab](https://opticompt-lab.sjtu.edu.cn)
 - [Online Minesweeper](https://cyh29hao.github.io/Static-Online-Minesweeper-Game/)
 - [GitHub](https://github.com/Cyh29hao)
 
-I study Electronic Science and Technology at Shanghai Jiao Tong University, with interests in optoelectronic computing, machine learning, and hardware–software systems.
+My work centers on optoelectronic computing, machine learning, and hardware–software systems.
 
 The home page opens with three selected presentations followed by featured engineering and research. You can expand, filter, search, or randomly explore the curated archive. The nine-scene introduction is optional, with a shortcut to the presentations. Language and theme preferences stay in the browser.
 

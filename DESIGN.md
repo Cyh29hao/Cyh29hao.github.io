@@ -12,13 +12,13 @@
 - Avoid: portfolio slogans, numbered sections, status lights, capability matrices, inflated adjectives, fake telemetry, giant type, all-caps metadata, and phrases such as “可复查”“能力与证据”“持续整理中”.
 
 ## Product goals
-- Goals: let a visitor understand who Chen Yunhai is, open the strongest projects, and browse all public repositories without digging through GitHub.
+- Goals: let a visitor understand GVC’s work and interests, open the strongest projects, and browse all public repositories without digging through GitHub.
 - Non-goals: sell a personal brand, reproduce a resume, turn every repository into a case study, or make the page look like a technical dashboard.
 - Success signals: the first screen sounds like a person; project images and links are easy to find; the two live websites open directly; Chinese and English are equally usable.
 
 ## Personas and jobs
 - Primary personas: internship and research reviewers, classmates, collaborators, and people arriving from the GitHub profile.
-- User jobs: get the short introduction, look at recent work, open code or live pages, search the archive, and find contact details.
+- User jobs: get the short introduction, look at recent work, open code or live pages, search the archive, and find the GitHub project entry.
 - Key contexts of use: a desktop review, a mobile link shared in chat, and browsing from a GitHub profile.
 
 ## Information architecture
