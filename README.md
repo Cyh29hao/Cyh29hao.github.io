@@ -13,7 +13,7 @@
 
 我关注光电计算、机器学习和软硬件系统，并把相关技术汇报和项目整理在这里。
 
-主页先展示近期的三次技术汇报，再介绍精选工程与研究。项目档案可以展开、筛选、搜索，也可随机打开一个项目。访客可以直接跳到汇报区，或观看九段个人导览。语言和主题选择保存在浏览器本地。
+主页先展示近期的三次技术汇报，再介绍精选工程与研究。项目档案可以展开、筛选、搜索，也可随机打开一个项目。访客可以直接跳到汇报区，或观看九段个人导览。语言和主题选择保存在浏览器本地。2026 年末项目档案收录 21 个公开项目；支持多个关键词联合搜索，展开条目后可查看对应仓库中的证据。
 
 网站使用原生 HTML、CSS 和 JavaScript，发布在 GitHub Pages。项目说明以对应仓库的公开内容为准；不适合公开的数据、权重或业务材料不会放进本站。
 
@@ -28,7 +28,7 @@ This repository contains the source for my GitHub homepage:
 
 My work centers on optoelectronic computing, machine learning, and hardware–software systems.
 
-The home page opens with three selected presentations followed by featured engineering and research. You can expand, filter, search, or randomly explore the curated archive. The nine-scene introduction is optional, with a shortcut to the presentations. Language and theme preferences stay in the browser.
+The home page opens with three selected presentations followed by featured engineering and research. You can expand, filter, search, or randomly explore the curated archive. The nine-scene introduction is optional, with a shortcut to the presentations. Language and theme preferences stay in the browser. The December archive contains 21 public projects, supports multi-keyword search, and displays the evidence available in each repository.
 
 It is plain HTML, CSS, and JavaScript hosted on GitHub Pages. Project descriptions follow the public material in each repository; datasets, weights, or business material that should remain private are not included.
 
@@ -49,3 +49,13 @@ python -m http.server 8012
 ```
 
 Then open `http://127.0.0.1:8012/`.
+
+## Regression check / 回归检查
+
+在仓库根目录运行（需要 Node.js，不依赖 npm 包）：
+
+```sh
+node scripts/verify_portfolio.mjs
+```
+
+检查项目名称是否重复、双语字段、预览图文件、多关键词搜索和类别筛选。2026-12-30 对 21 条公开项目数据通过该检查，并在 GitHub Pages 的实际浏览器页面验证双语切换、深色主题、搜索、重置和证据展开。源码测试不代替网页视觉验收。
