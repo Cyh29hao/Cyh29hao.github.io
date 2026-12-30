@@ -32,6 +32,7 @@ const translations = {
     repository: "代码",
     live: "在线打开",
     technicalNotes: "项目里做了什么",
+    projectEvidence: "仓库中可以核查的内容",
     count: (shown, total) => `显示 ${shown} / ${total} 个项目`,
     emptyState: "没有匹配的项目。调整搜索词或重置筛选。",
     projectPreview: "项目预览",
@@ -113,6 +114,7 @@ const translations = {
     repository: "Code",
     live: "Open live",
     technicalNotes: "What I worked on",
+    projectEvidence: "Evidence in the repository",
     count: (shown, total) => `Showing ${shown} of ${total} projects`,
     emptyState: "No projects match. Change the query or reset the filters.",
     projectPreview: "project preview",
@@ -286,6 +288,22 @@ const projects = [
       en: ["Importers, profile analysis, prompt generation, privacy boundaries, and rollback are represented in reviewable files.", "AGENTS.md, inherited context, and Markdown sources maintain continuity across longer tasks."],
     },
     evidence: { zh: "公开仓库包含 skill 结构、脚本、模板、资产图和版本说明。", en: "The public repository includes the skill structure, scripts, templates, visual assets, and version notes." },
+  },
+  {
+    name: "new-eight-honors-skill",
+    title: "New Eight Honors / 新八荣八耻",
+    url: "https://github.com/Cyh29hao/new-eight-honors-skill",
+    category: "software",
+    tags: ["Codex Skill", "Dot", "Agent Workflow", "Documentation"],
+    overview: {
+      zh: "把 AI 协作中容易重复出现的问题整理成八条务实的工作规则，供 Dot 与 Codex 按项目或对话使用。",
+      en: "Eight practical collaboration rules for Dot and Codex, packaged for use within a conversation or a coding project.",
+    },
+    technical: {
+      zh: ["从已验收的范例出发，核查事实、处理常规步骤，并通过收件人实际使用的入口完成验证。", "说明规则的安装、兼容性、偏好继承、来源与移除方式；不授予额外权限。"],
+      en: ["Start from accepted examples, check facts, handle routine steps, and verify through the recipient’s real entry point.", "Document installation, compatibility, preference lifecycle, provenance and removal without adding permissions."],
+    },
+    evidence: { zh: "公开仓库包含中英说明、SKILL.md、安装指引与验证记录。", en: "The public repository includes bilingual documentation, SKILL.md, setup guidance and validation notes." },
   },
   {
     name: "Engineering-Modeling-and-Simulation-MATLAB-Cases",
@@ -546,7 +564,7 @@ function projectMatches(project, query) {
   ]
     .join(" ")
     .toLowerCase();
-  return searchable.includes(query.toLowerCase());
+  return query.toLowerCase().split(/\s+/).filter(Boolean).every((term) => searchable.includes(term));
 }
 
 function renderProjectList() {
@@ -578,6 +596,7 @@ function renderProjectList() {
                 ? `<div class="project-detail">
                     <h4>${t("technicalNotes")}</h4>
                     <ul>${localized(project.technical).map((item) => `<li>${item}</li>`).join("")}</ul>
+                    <p class="project-evidence"><strong>${t("projectEvidence")}${activeLanguage === "zh" ? "：" : ":"}</strong> ${localized(project.evidence)}</p>
                   </div>`
                 : ""
             }
